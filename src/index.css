@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FAF3E0;
+  --color-linen: #F5E6C8;
+  --color-espresso: #2C1A0E;
+  --color-espresso-dark: #1C0F07;
+  --color-card: #FFFDF5;
+  --color-gold: #C8860A;
+  --color-amber: #E09B1A;
+  --color-deep-brown: #6B3A1F;
+  --color-muted: #8C7B6B;
+  --color-whatsapp: #25D366;
+  --color-warm-border: rgba(139, 90, 43, 0.15);
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", "Courier New", monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-cream);
+  color: var(--color-espresso-dark);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Paper grain / noise texture */
+.noise-bg {
+  position: relative;
+}
+.noise-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.17 0 0 0 0 0.1 0 0 0 0 0.04 0 0 0 0.25 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  background-size: 220px 220px;
+  mix-blend-mode: multiply;
+}
+
+/* Coffee ring watermark */
+.coffee-ring {
+  position: absolute;
+  border-radius: 9999px;
+  border: 2px solid rgba(250, 243, 224, 0.08);
+  box-shadow: inset 0 0 40px rgba(250, 243, 224, 0.05);
+  pointer-events: none;
+}
+
+/* Staggered reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hero stagger */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.stagger {
+  opacity: 0;
+  animation: fadeSlideUp 0.8s ease forwards;
+}
+
+/* Scroll indicator bounce */
+@keyframes bounceDown {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 10px); }
+}
+.scroll-arrow {
+  animation: bounceDown 1.8s ease-in-out infinite;
+}
+
+/* WhatsApp pulse */
+@keyframes waPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 18px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
+.wa-pulse {
+  animation: waPulse 2.2s infinite;
+}
+
+/* Utility: gold text */
+.text-gold { color: var(--color-gold); }
+.bg-gold { background-color: var(--color-gold); }
+.bg-espresso { background-color: var(--color-espresso); }
+.bg-cream { background-color: var(--color-cream); }
+.bg-linen { background-color: var(--color-linen); }
+.bg-card { background-color: var(--color-card); }
+.text-espresso { color: var(--color-espresso-dark); }
+.text-muted { color: var(--color-muted); }
+
+/* Hover lift */
+.lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px -18px rgba(44, 26, 14, 0.3);
+}
+
+/* Menu tab underline animation */
+.tab-underline {
+  position: relative;
+}
+.tab-underline::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background: var(--color-gold);
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+.tab-underline.active::after {
+  width: 100%;
+}
+
+/* Smooth menu content fade */
+.menu-fade {
+  animation: menuFade 0.45s ease;
+}
+@keyframes menuFade {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Map warm filter */
+.warm-map {
+  filter: sepia(20%) contrast(1.1) saturate(1.1);
+}
+
+/* Gradient placeholders */
+.grad-coffee {
+  background: linear-gradient(135deg, #6B3A1F 0%, #2C1A0E 60%, #1C0F07 100%);
+}
+.grad-warm {
+  background: linear-gradient(135deg, #C8860A 0%, #8B5A2B 50%, #2C1A0E 100%);
+}
+.grad-latte {
+  background: linear-gradient(135deg, #F5E6C8 0%, #C8860A 50%, #6B3A1F 100%);
+}
+.grad-dessert {
+  background: linear-gradient(135deg, #E09B1A 0%, #6B3A1F 60%, #2C1A0E 100%);
+}
+.grad-food {
+  background: linear-gradient(135deg, #C8860A 0%, #A65A1A 50%, #2C1A0E 100%);
+}
+
+/* Hide scrollbar on mobile nav */
+.no-scroll { overflow: hidden; }
+
+/* Focus visible */
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* Selection */
+::selection {
+  background: var(--color-gold);
+  color: var(--color-espresso-dark);
+}
